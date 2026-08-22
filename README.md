@@ -24,9 +24,8 @@ Practice and strengthen programming logic fundamentals while developing my progr
 
 ## Structure
 
-`VisualG/` — Programming logic exercises developed using Visualg.
-
-`Java/` — Programming logic exercises developed using Java.
+- `VisualG/` — Programming logic exercises developed using Visualg.
+- `Java/` — Programming logic exercises developed using Java.
   
  ## Level
  - Beginner > Intermediate
