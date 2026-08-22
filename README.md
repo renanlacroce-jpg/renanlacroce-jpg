@@ -26,6 +26,7 @@ Practice fundamentals of programming logic.
 | OrganizeTheNumbers| Organize the numbers from smaller to largest |
 | FootballChampionship | Practicing arrays |
 |ClassAverageArray | Answer key registration and final student grades |
+| Matrix | This program fills a 4x4 matrix and displays a menu |
 
 ## Skills Practiced
 
