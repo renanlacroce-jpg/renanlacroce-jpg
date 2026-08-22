@@ -1,0 +1,180 @@
+//This program was really challenging for me, I needed to think a lot about every
+//piece of logic needed in this program to reach the final result, especially considering
+// my current level of programming logic knowledge.
+//Made on 20/07/2026
+
+
+
+
+algoritmo "JogodaVelha"
+var
+   linha, coluna, X, bolinha: Inteiro
+   Matrix: Vetor[1..3,1..3] de Caractere
+   encontrou: caractere
+   Fimjogo: Logico
+
+//---------------------------------------------------------------
+
+   Procedimento Tabelavalores()
+   Var
+      aux: inteiro
+
+   Inicio
+   aux <- 0
+   Para linha <- 1 ate 3 faca
+      Para coluna <- 1 ate 3 faca
+         aux <- aux + 1
+         Matrix[linha,coluna] <- Numpcarac(aux)
+      Fimpara
+   Fimpara
+   Fimprocedimento
+
+//----------------------------------------------------------------
+
+   Procedimento Tabela()
+   Var
+
+   Inicio
+      EscrevaL()
+      Para linha <- 1 ate 3 faca
+      EscrevaL("+--+--+---+")
+         Para coluna <- 1 ate 3 faca
+            Escreva("| ",Matrix[linha,coluna]:1)
+         Fimpara
+         Escreva(" |")
+         Escreval()
+      Fimpara
+      EscrevaL("+--+--+---+")
+      EscrevaL()
+
+   Fimprocedimento
+
+//------------------------------------------------------------------
+
+   Procedimento Troca(var A: Inteiro; simbolo: Caractere)
+   Var
+
+   Inicio
+      encontrou <- "falso"
+      Para linha <- 1 ate 3 faca
+         Para coluna <- 1 ate 3 faca
+            Se (Matrix[linha,coluna] = NumpCarac(A)) entao
+               Matrix[linha,coluna] <- simbolo
+               encontrou <- "verdadeiro"
+            Fimse
+         Fimpara
+      Fimpara
+
+   Fimprocedimento
+
+//------------------------------------------------------------------
+
+   Procedimento correcao(var A: inteiro; simbolo: Caractere)
+   Var
+
+   Inicio
+      Repita
+         Se (encontrou = "falso") entao
+            EscrevaL("Posicao invalida, escolhar outra!: ")
+            Leia(A)
+            Para linha <- 1 ate 3 faca
+               Para coluna <- 1 ate 3 faca
+                  Se (Matrix[linha,coluna] = NumpCarac(A)) entao
+                     Matrix[linha,coluna] <- simbolo
+                     encontrou <- "verdadeiro"
+                  Fimse
+               Fimpara
+            Fimpara
+         Fimse
+      Ate (encontrou = "verdadeiro")
+   Fimprocedimento
+
+//--------------------------------------------------------------------
+
+   Funcao VitOUvelha():Logico
+      Var
+         CasasLivres: Inteiro
+         Vitoria: Logico
+      Inicio
+         Vitoria <- Falso
+         CasasLivres <- 0
+         
+//Win on the left diagonal
+         Se (Matrix[1,1] = Matrix[2,2]) e (Matrix[2,2] = Matrix[3,3]) entao
+            Vitoria <- Verdadeiro
+            EscrevaL("VITORIA!!")
+         Fimse
+         
+//Win on the right diagonal
+         Se (Matrix[1,3] = Matrix[2,2]) e (Matrix[2,2] = Matrix[3,1]) entao
+            Vitoria <- Verdadeiro
+            EscrevaL("VITORIA!!")
+         Fimse
+         
+//Win on the horizontal
+         Para linha <- 1 ate 3 faca
+            Se (Matrix[linha,1] = Matrix[linha,2]) e (Matrix[linha,2] = Matrix[linha,3]) entao
+               Vitoria <- Verdadeiro
+               EscrevaL("VITORIA!!")
+            Fimse
+         Fimpara
+         
+//Win on the vertical
+         Para coluna <- 1 ate 3 faca
+            Se (Matrix[1,coluna] = Matrix[2,coluna]) e (Matrix[2,coluna] = Matrix[3,coluna]) entao
+               Vitoria <- Verdadeiro
+               EscrevaL("VITORIA!!")
+            Fimse
+         Fimpara
+//Draw
+         Para linha <- 1 ate 3 faca
+            Para coluna <- 1 ate 3 faca
+               Se (Matrix[linha, coluna] <> "X") e (Matrix[linha, coluna] <> "O") entao
+                  CasasLivres <- CasasLivres + 1
+               fimse
+            fimpara
+         fimpara
+         Se (CasasLivres = 0) entao
+            Vitoria <- Verdadeiro
+            EscrevaL("Fim de jogo, Deu VELHA!!")
+         fimse
+
+         Retorne Vitoria
+
+   Fimfuncao
+
+//---------------------------------------------------------------
+
+inicio
+   Tabelavalores()
+   Fimjogo <- falso
+
+   Enquanto (Fimjogo = falso) faca
+
+      Limpatela
+      Tabela()
+      Escreva("Qual posicao quer colocar [O] ? ")
+      Leia(bolinha)
+      Troca(bolinha, "O")
+      correcao(bolinha, "O")
+      Limpatela
+      Tabela()
+      Se (VitOUvelha()) entao
+         Fimjogo <- Verdadeiro
+      Senao
+         Limpatela
+         Tabela()
+         Escreva("Qual posicao quer colocar [X] ? ")
+         Leia(X)
+         Troca(X, "X")
+         correcao(X, "X")
+         Limpatela
+         Tabela()
+         Se (VitOUvelha()) entao
+            Fimjogo <- Verdadeiro
+         Fimse
+      Fimse
+
+   FimEnquanto
+
+fimalgoritmo
